@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-chassis: #E6E5E1;
+  --color-panel: #EFEFED;
+  --color-panel-light: #F6F5F2;
+  --color-inset: #E8E7E3;
+  --color-bevel: #C6C5C0;
+  --color-ink: #1E1F21;
+  --color-ink-muted: #5F6063;
+  --color-ink-subtle: #8A8B8E;
+  --color-te-orange: #FF4D00;
+  --color-te-orange-deep: #E04400;
+  --color-lcd: #1D1E20;
+}
+
+:root {
+  color-scheme: light;
+  --bg-chassis: #E6E5E1;
+  --bg-panel: #EFEFED;
+  --bg-subcard: #F6F5F2;
+  --border-bevel: #C5C4BF;
+  --te-orange: #FF4D00;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-chassis);
+    color: #1E1F21;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Matte anodized aluminum chassis with ultra-subtle grain */
+.te-chassis {
+  background-color: #E7E6E2;
+  background-image:
+    radial-gradient(rgba(30, 31, 33, 0.03) 1px, transparent 1px),
+    linear-gradient(180deg, #ECEBE7 0%, #E5E4E0 100%);
+  background-size: 6px 6px, 100% 100%;
+}
+
+/* Recessed machined hardware module panel */
+.te-panel {
+  position: relative;
+  background: linear-gradient(180deg, #F3F2EE 0%, #ECECE8 100%);
+  border: 1px solid #C5C4BF;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.04),
+    0 2px 5px rgba(20, 20, 22, 0.07),
+    0 1px 2px rgba(20, 20, 22, 0.04);
+}
+
+/* Recessed white sub-card inside hardware panel */
+.te-subcard {
+  background: linear-gradient(180deg, #FAFAF8 0%, #F2F1ED 100%);
+  border: 1px solid #CECDC8;
+  border-radius: 7px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(20, 20, 22, 0.05);
+}
+
+/* Recessed LCD / well trough */
+.te-well {
+  background: linear-gradient(180deg, #DCDCD7 0%, #E5E4E0 100%);
+  border: 1px solid #BDBCB7;
+  border-radius: 7px;
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.11),
+    0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Dark dot-matrix LCD readout (OM OS v1.0) */
+.te-lcd-display {
+  background-color: #202124;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.1) 0.7px, transparent 0.7px);
+  background-size: 4px 4px;
+  border: 1.5px solid #141517;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Tactile dot-textured safety orange CLAIM button */
+.te-orange-btn {
+  background-color: #FF4D00;
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.12) 0.75px, transparent 0.75px),
+    linear-gradient(180deg, #FF5E14 0%, #EA4300 100%);
+  background-size: 4px 4px, 100% 100%;
+  border: 1px solid #C83A00;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.16),
+    0 2px 4px rgba(234, 67, 0, 0.25);
+  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 90ms ease, filter 120ms ease;
+}
+
+.te-orange-btn:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.te-orange-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.2),
+    0 1px 1px rgba(234, 67, 0, 0.2);
+}
+
+/* Mechanical anodized push button */
+.te-hw-btn {
+  background: linear-gradient(180deg, #F6F5F2 0%, #E7E6E2 100%);
+  border: 1px solid #BDBCB7;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(20, 20, 22, 0.08);
+  transition: transform 90ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+.te-hw-btn:hover:not(:disabled) {
+  border-color: #9E9D98;
+}
+
+.te-hw-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+/* Tiny recessed speaker dot-matrix grille */
+.te-grille {
+  background-image: radial-gradient(rgba(30, 31, 33, 0.24) 0.95px, transparent 0.95px);
+  background-size: 5px 5px;
+}
+
+/* Tiny machined corner screw */
+.te-screw {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(145deg, #D8D7D2, #ACABA6);
+  border: 0.75px solid #969590;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.75);
+  position: relative;
+}
+.te-screw::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  top: 50%;
+  height: 0.75px;
+  background: rgba(60, 60, 60, 0.45);
+  transform: translateY(-50%) rotate(-35deg);
+}
+
+/* Physical sliding Privacy toggle */
+.te-switch-track {
+  background: linear-gradient(180deg, #D4D3CE 0%, #E3E2DE 100%);
+  border: 1px solid #AEADA8;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.16), 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.te-switch-thumb-on {
+  background: radial-gradient(circle at 38% 35%, #FFE2B0 0%, #FFA33D 45%, #E86A00 100%);
+  border: 1px solid #C25300;
+  box-shadow: 0 0 8px rgba(255, 138, 0, 0.65), 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.te-switch-thumb-off {
+  background: linear-gradient(180deg, #FFFFFF 0%, #D9D8D4 100%);
+  border: 1px solid #A8A7A2;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* LED Indicator dots */
+.te-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+.te-led-green {
+  background: radial-gradient(circle at 35% 35%, #A7F3D0 0%, #22C55E 60%, #15803D 100%);
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.75);
+}
+.te-led-orange {
+  background: radial-gradient(circle at 35% 35%, #FED7AA 0%, #FF6A00 60%, #C2410C 100%);
+  box-shadow: 0 0 6px rgba(255, 106, 0, 0.7);
+}
+.te-led-red {
+  background: radial-gradient(circle at 35% 35%, #FECACA 0%, #EF4444 60%, #B91C1C 100%);
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.75);
+}
+.te-led-off {
+  background: #C8C7C2;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+/* XP bar subtle pulse (silent feedback) */
+.te-xp-pulse {
+  animation: teXpPulse 460ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes teXpPulse {
+  0% { filter: brightness(1); }
+  45% { filter: brightness(1.18); transform: scale(1.02); }
+  100% { filter: brightness(1); transform: scale(1); }
+}
+
+@keyframes teFloatUp {
+  0% { opacity: 0; transform: translateY(8px); }
+  20% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; transform: translateY(-20px); }
+  100% { opacity: 0; transform: translateY(-34px); }
+}
+.te-float-anim {
+  animation: teFloatUp 1050ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Privacy Mode blur */
+.privacy-blur {
+  filter: blur(6px);
+  user-select: none;
+  pointer-events: none;
+  transition: filter 160ms ease;
+}
+.privacy-clear {
+  filter: blur(0px);
+  transition: filter 160ms ease;
+}
+
+/* Subtle range slider for Unlock Ladder */
+input[type="range"].te-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: #D4D3CE;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
+  outline: none;
+}
+input[type="range"].te-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 18px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #FF5E14, #E04400);
+  border: 1px solid #B53500;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+input[type="range"].te-slider::-moz-range-thumb {
+  width: 14px;
+  height: 18px;
+  border-radius: 3px;
+  background: #FF4D00;
+  border: 1px solid #B53500;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(30, 31, 33, 0.2);
+  border-radius: 4px;
+}

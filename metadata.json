@@ -1,0 +1,6 @@
+{
+  "name": "Om OS v1.0",
+  "description": "Local-first Personal Operating System dashboard for Hariom Mishra (Om) featuring lane discipline caps, closing loops, personal unlocks ledger, story vault, and parked archive.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
